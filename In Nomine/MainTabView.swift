@@ -8,9 +8,11 @@
 import SwiftUI
 
   struct MainTabView: View {
+      @Binding var isLoggedIn: Bool
+
       var body: some View {
           TabView {
-              TodayView()
+              TodayView(isLoggedIn: $isLoggedIn)
                   .tabItem {
                       Label("Today", systemImage: "sun.max")
                   }

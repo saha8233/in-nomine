@@ -16,7 +16,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if isLoggedIn {
-                MainTabView()
+                MainTabView(isLoggedIn: $isLoggedIn)
             } else {
                 AuthView(isLoggedIn: $isLoggedIn)
             }
