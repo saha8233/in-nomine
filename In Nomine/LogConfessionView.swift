@@ -3,6 +3,7 @@ import Supabase
 
 struct LogConfessionView: View {
     var onSave: () async -> Void
+    var initialNotes: String = ""
 
     @Environment(\.dismiss) private var dismiss
     @State private var confessionDate = Date()
@@ -30,6 +31,7 @@ struct LogConfessionView: View {
                     }
                 }
             }
+            .onAppear { if notes.isEmpty { notes = initialNotes } }
             .navigationTitle("Log Confession")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

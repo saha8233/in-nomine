@@ -4,6 +4,8 @@ import Supabase
 struct ConfessionView: View {
     @State private var lastConfession: Confession?
     @State private var showLogConfession = false
+    @State private var showExamination = false
+    @State private var examinationNotes = ""
 
     var daysSinceConfession: Int? {
         guard let dateStr = lastConfession?.confessionDate,
@@ -67,7 +69,7 @@ struct ConfessionView: View {
 
                         HStack(spacing: 12) {
                             ConfessionMenuButton(title: "Examination of Conscience", icon: "list.bullet.clipboard") {
-                                // coming soon
+                                showExamination = true
                             }
                             ConfessionMenuButton(title: "Track Your Sins", icon: "pencil") {
                                 // coming soon
@@ -90,7 +92,13 @@ struct ConfessionView: View {
             .navigationBarHidden(true)
             .task { await loadLastConfession() }
             .sheet(isPresented: $showLogConfession) {
-                LogConfessionView { await loadLastConfession() }
+                LogConfessionView(onSave: { await loadLastConfession() }, initialNotes: examinationNotes)
+            }
+            .sheet(isPresented: $showExamination) {
+                ExaminationView { notes in
+                    examinationNotes = notes
+                    showLogConfession = true
+                }
             }
         }
     }
